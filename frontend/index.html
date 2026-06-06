@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SpectraAI - Chemical Structure Identifier</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>⚗️ SpectraAI</h1>
+    <p>Upload your spectra — get explainable AI chemical structure identification</p>
+  </header>
+
+  <main>
+    <!-- Step 1: Upload -->
+    <section class="step" id="step-upload">
+      <h2>Step 1 — Upload Spectra</h2>
+      <p class="hint">Upload CSV files (x, y columns). At least one spectrum required.</p>
+      <div class="upload-grid">
+        <div class="upload-card">
+          <label>🔴 Infrared (IR)</label>
+          <input type="file" id="ir-file" accept=".csv,.txt" />
+          <textarea id="ir-text" placeholder="Or paste data: wavenumber,transmittance"></textarea>
+        </div>
+        <div class="upload-card">
+          <label>🟢 NMR (¹H)</label>
+          <input type="file" id="nmr-file" accept=".csv,.txt" />
+          <textarea id="nmr-text" placeholder="Or paste data: ppm,intensity"></textarea>
+        </div>
+        <div class="upload-card">
+          <label>🔵 Mass Spectrometry (MS)</label>
+          <input type="file" id="ms-file" accept=".csv,.txt" />
+          <textarea id="ms-text" placeholder="Or paste data: m/z,intensity"></textarea>
+        </div>
+        <div class="upload-card">
+          <label>🟣 UV-Vis</label>
+          <input type="file" id="uvvis-file" accept=".csv,.txt" />
+          <textarea id="uvvis-text" placeholder="Or paste data: wavelength_nm,absorbance"></textarea>
+        </div>
+      </div>
+      <button id="analyze-btn" class="primary-btn">Analyze Spectra →</button>
+    </section>
+
+    <!-- Loading -->
+    <div id="loading" class="hidden">
+      <div class="spinner"></div>
+      <p id="loading-msg">Detecting peaks and analyzing spectra...</p>
+    </div>
+
+    <!-- Step 2+3: Peak Detection & Reasoning -->
+    <section class="step hidden" id="step-analysis">
+      <h2>Step 2 & 3 — Peaks & Chemical Reasoning</h2>
+      <div id="spectra-results"></div>
+
+      <div class="combined-box" id="combined-evidence-box">
+        <h3>Step 4 — Combined Spectral Evidence</h3>
+        <p id="compound-class"></p>
+        <p id="combined-evidence"></p>
+        <div id="key-groups"></div>
+      </div>
+
+      <button id="predict-btn" class="primary-btn">Predict Structures →</button>
+    </section>
+
+    <!-- Step 5: Structure Prediction -->
+    <section class="step hidden" id="step-structures">
+      <h2>Step 5 — Predicted Molecular Structures</h2>
+      <p id="overall-reasoning"></p>
+      <div id="candidates-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
